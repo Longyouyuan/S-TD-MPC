@@ -1,0 +1,140 @@
+defaults:
+    - override hydra/launcher: submitit_local
+
+# environment
+task: dog-run
+obs: state
+episodic: false
+
+# evaluation
+checkpoint: ???
+eval_episodes: 10
+eval_freq: 50000
+eval_policy_only: true  # also evaluate the policy prior without MPC
+eval_reward_err: false  # compare learned reward predictions with env rewards during eval
+
+# training
+steps: 2_000_000  # agent steps; 4M environment steps with action repeat 2
+batch_size: 256
+reward_coef: 0.1
+value_coef: 0.1
+termination_coef: 1
+consistency_coef: 20
+rho: 0.5
+lr: 3e-4
+enc_lr_scale: 0.3
+grad_clip_norm: 20
+tau: 0.01
+discount_denom: 5
+discount_min: 0.95
+discount_max: 0.995
+buffer_size: 1_000_000
+exp_name: default
+data_dir: ???
+
+# state world model
+sa_state_coef: 0.25
+sa_state_rho: 0.5
+sa_norm_clip: 100
+sa_norm_freeze_updates: 10000
+sa_delta_limit: 100
+
+# planning
+mpc: true
+iterations: 6
+num_samples: 512
+num_elites: 64
+num_pi_trajs: 24
+horizon: 3
+min_std: 0.05
+max_std: 2
+temperature: 0.5
+train_iteration: 6  # online collection and replay reanalysis
+eval_iteration: 6  # periodic and standalone evaluation
+train_num_samples: 512
+eval_num_samples: 512
+# Multiplier for the final action noise used only during online collection.
+# It does not affect eval, reanalysis, MPPI sampling, or planner labels.
+exploration_noise_scale: 2.0
+no_terminal_policy: false  # true optimizes an H+1 action sequence for terminal Q
+deterministic_terminal_policy: false  # use tanh(policy mean) for MPC terminal Q
+
+# MPC-based value targets
+planner_backup_h: 0  # backup depth k
+planner_target_max_age: null  # null keeps all valid labels for TD targets
+# Target-policy smoothing applied only to valid MPC actions passed to target Q.
+# Noise std is td_target_noise * the cached/reanalyzed MPPI std.
+td_target_noise: 1.0
+planner_diagnostics_interval: 100
+planner_diagnostics_ema: 0.05
+
+# policy distillation
+# ``mppi_kl`` distils the policy distribution from replayed MPC mean/std.
+# ``legacy`` uses the original Q actor plus the optional mean-BC loss below.
+planner_policy_mode: mppi_kl
+planner_policy_kl_coef: 1.0
+planner_policy_entropy_coef: 1e-4
+planner_policy_max_age: 100000
+planner_policy_log_std_min: -3.0
+planner_policy_log_std_max: 0.693147  # log(max_std=2), matching MPC labels
+planner_bc_coef: 0.0
+planner_bc_max_age: null
+
+# reanalysis
+reanalyze_start_update: null  # null resolves to seed_steps + 1
+reanalyze_interval: 10  # 0 disables reanalysis
+reanalyze_batch_size: 20  # per rollout step (x horizon labels per event); 0 disables reanalysis
+reanalyze_alpha: 1.0
+reanalyze_beta: 10000
+reanalyze_grad_normalize: true
+reanalyze_warm_start: true  # reuse cached mean; reset std to max_std
+random_reanalyze: false  # randomly choose valid labels instead of score ranking
+
+# actor
+log_std_min: -10
+log_std_max: 2
+entropy_coef: 1e-4
+
+# critic
+num_bins: 101
+vmin: -10
+vmax: +10
+
+# architecture
+model_size: ???
+num_enc_layers: 2
+enc_dim: 256
+num_channels: 32
+mlp_dim: 512
+latent_dim: 512
+task_dim: 96
+num_q: 5
+dropout: 0.01
+simnorm_dim: 8
+
+# logging
+enable_wandb: false
+wandb_project: tdmpc2
+wandb_entity: null  # set to your wandb entity, or leave null to use your default account
+wandb_silent: false
+save_csv: true
+
+# misc
+compile: true
+save_video: false
+save_agent: true
+seed: 1
+
+# convenience
+work_dir: ???
+task_title: ???
+multitask: ???
+tasks: ???
+obs_shape: ???
+action_dim: ???
+episode_length: ???
+obs_shapes: ???
+action_dims: ???
+episode_lengths: ???
+seed_steps: ???
+bin_size: ???
