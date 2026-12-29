@@ -1,9 +1,11 @@
 # Back to State: Explicit Physical State World Models for Continuous Control
 
-Official implementation for the paper ["Back to State: Explicit Physical State World Models for Continuous Control"](https://longyouyuan.github.io/back-to-state/paper.pdf) by [Youyuan Long](https://www.iit.it/people-details/-/people/youyuan-long)<sup>1</sup>, [Gökhan Solak](https://hri.iit.it/our-staff-details/-/people/gokhan-solak)<sup>1</sup>, [Heng Zhang](https://alfredo-pearson.github.io/)<sup>2</sup> and [Arash Ajoudani](https://hri.iit.it/our-staff-details/-/people/arash-ajoudani)<sup>1</sup>. ICLR 2027.<br>
+Official implementation for the paper ["Back to State: Explicit Physical State World Models for Continuous Control"](https://arxiv.org/abs/2612.41525) by [Youyuan Long](https://www.iit.it/people-details/-/people/youyuan-long)<sup>1</sup>, [Gökhan Solak](https://hri.iit.it/our-staff-details/-/people/gokhan-solak)<sup>1</sup>, [Heng Zhang](https://alfredo-pearson.github.io/)<sup>2</sup> and [Arash Ajoudani](https://hri.iit.it/our-staff-details/-/people/arash-ajoudani)<sup>1</sup>. ICLR 2027.<br>
 <sup>1</sup>Italian Institute of Technology, <sup>2</sup>Carnegie Mellon University
 
 [[`Paper`](https://longyouyuan.github.io/back-to-state/paper.pdf)]
+&nbsp;&nbsp;
+[[`arXiv`](https://arxiv.org/abs/2612.41525)]
 &nbsp;&nbsp;
 [[`Project Page`](https://longyouyuan.github.io/back-to-state/)]
 &nbsp;&nbsp;
